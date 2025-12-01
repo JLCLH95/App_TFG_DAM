@@ -1,6 +1,7 @@
 import 'package:app_tfg_dam/defaults/app-colors.dart';
 import 'package:app_tfg_dam/screens/main-screen.dart';
 import 'package:app_tfg_dam/screens/register-screen.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
@@ -22,16 +23,15 @@ class _SingInScreenState extends State<SingInScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backgroundColor,
-      resizeToAvoidBottomInset: true, 
+      resizeToAvoidBottomInset: true,
       body: SafeArea(
-        child: SingleChildScrollView( 
+        child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                
                 // LOGO
                 ClipOval(
                   child: Image.asset(
@@ -57,8 +57,9 @@ class _SingInScreenState extends State<SingInScreen> {
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide:
-                            BorderSide(color: AppColors.backgroundColor),
+                        borderSide: BorderSide(
+                          color: AppColors.backgroundColor,
+                        ),
                       ),
                       prefixIcon: const Icon(Icons.email),
                       filled: true,
@@ -80,8 +81,9 @@ class _SingInScreenState extends State<SingInScreen> {
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide:
-                            BorderSide(color: AppColors.backgroundColor),
+                        borderSide: BorderSide(
+                          color: AppColors.backgroundColor,
+                        ),
                       ),
                       prefixIcon: const Icon(Icons.password),
                       filled: true,
@@ -99,10 +101,27 @@ class _SingInScreenState extends State<SingInScreen> {
                           setState(() => cargando = true);
 
                           try {
-                            await _auth.signInWithEmailAndPassword(
+                            final cred = await _auth.signInWithEmailAndPassword(
                               email: _emailController.text.trim(),
                               password: _passwordController.text.trim(),
                             );
+
+                            final user = cred.user!;
+
+                            const String adminEmail = "admin.canwod@DAM.es";
+
+                            final rol = (user.email == adminEmail.toLowerCase())
+                                ? "admin"
+                                : "cliente";
+
+                            await FirebaseFirestore.instance
+                                .collection("usuarios")
+                                .doc(user.uid)
+                                .set({
+                                  "rol": rol,
+                                  "email": user.email,
+                                }, SetOptions(merge: true));
+
                             if (context.mounted) {
                               Navigator.pushReplacement(
                                 context,
@@ -119,9 +138,9 @@ class _SingInScreenState extends State<SingInScreen> {
                             } else if (e.code == 'wrong-password') {
                               message = 'Contraseña incorrecta';
                             }
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text(message)),
-                            );
+                            ScaffoldMessenger.of(
+                              context,
+                            ).showSnackBar(SnackBar(content: Text(message)));
                           } finally {
                             setState(() => cargando = false);
                           }
@@ -141,7 +160,6 @@ class _SingInScreenState extends State<SingInScreen> {
                 // BOTÓN REGISTRARSE
                 ElevatedButton(
                   onPressed: () {
-
                     Navigator.push(
                       context,
                       MaterialPageRoute(
