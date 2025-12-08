@@ -1,6 +1,7 @@
 import 'package:app_tfg_dam/defaults/app-colors.dart';
 import 'package:app_tfg_dam/defaults/app_text_styles.dart';
 import 'package:app_tfg_dam/screens/distancias-screen.dart';
+import 'package:app_tfg_dam/screens/equipate-screen.dart';
 import 'package:app_tfg_dam/screens/marks-screen.dart';
 import 'package:app_tfg_dam/screens/moves-screen.dart';
 import 'package:app_tfg_dam/screens/profile-screen.dart';
@@ -61,6 +62,13 @@ class _ScreenSelectorState extends State<ScreenSelector> {
             Navigator.push(
               context,
               MaterialPageRoute(builder: (context) => const DistanciasScreen()),
+            );
+            break;
+
+          case 'compras':
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const EquipateScreen()),
             );
             break;
 

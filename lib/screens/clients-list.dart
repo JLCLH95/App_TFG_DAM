@@ -1,4 +1,5 @@
 import 'package:app_tfg_dam/defaults/app-colors.dart';
+import 'package:app_tfg_dam/screens/profile-screen.dart';
 import 'package:app_tfg_dam/screens/sing-in-screen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -96,7 +97,7 @@ AppBar AppBarMethod(BuildContext context) {
     backgroundColor: AppColors.backgroundColor,
     foregroundColor: Colors.white,
     title: Text(
-      "CAN-WOD",
+      "LISTADO DE CLIENTES",
       style: TextStyle(
         color: AppColors.textColor,
         fontSize: 20,
@@ -115,6 +116,11 @@ AppBar AppBarMethod(BuildContext context) {
               MaterialPageRoute(builder: (_) => const SingInScreen()),
               (route) => false,
             );
+          } else if (value == 'perfil') {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ProfileScreen()),
+            );
           }
         },
 
@@ -126,7 +132,10 @@ AppBar AppBarMethod(BuildContext context) {
         ),
 
         itemBuilder: (BuildContext context) {
-          return [PopupMenuItem(value: 'logout', child: Text("Cerrar sesión"))];
+          return [
+            PopupMenuItem(value: 'perfil', child: Text("Perfil")),
+            PopupMenuItem(value: 'logout', child: Text("Cerrar sesión")),
+          ];
         },
       ),
     ],
