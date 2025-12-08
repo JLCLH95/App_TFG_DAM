@@ -9,5 +9,5 @@ class AppColors {
   //Background color
   static const Color backgroundColor = Color(0xF8181818);
   static  Color backgroundComponent = Color(0xFF787879).withOpacity(0.3);
-  static const Color backgroundComponentSelected = Color(0xFF4F548B);
+  static const Color backgroundComponentSelected = Color.fromARGB(101, 219, 243, 1);
 }
